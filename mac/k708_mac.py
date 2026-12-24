@@ -55,6 +55,7 @@ QLabel#small { color: rgba(255,255,255,180); font-size: 12px; }
 QLabel#banner { background: #7a1119; padding: 10px 16px; border-radius: 10px; }
 QLabel#toast { background: #34343c; border: 1px solid rgba(255,255,255,50); border-radius: 18px; padding: 9px 20px; }
 QFrame#side { background: rgba(0,0,0,100); }
+QLabel#footer { background: rgba(0,0,0,100); border-top: 1px solid rgba(255,255,255,26); color: rgba(255,255,255,180); font-size: 12px; padding: 9px; }
 QFrame#card { background: rgba(24,24,30,215); border: 1px solid rgba(255,255,255,30); border-radius: 14px; }
 QFrame#line { background: rgba(255,255,255,22); border: none; max-height: 1px; min-height: 1px; }
 QPushButton { background: rgba(255,255,255,24); border: 1px solid rgba(255,255,255,34); border-radius: 9px; padding: 6px 14px;
@@ -475,14 +476,16 @@ class Window(QWidget):
         for w in (self.profile_box, self.lang_box):
             w.layout().setContentsMargins(24, 0, 24, 0)
             lay.addWidget(w)
-        lay.addWidget(label(COPYRIGHT, "small"))
         self.banner_box = box(QVBoxLayout, self.banner, margins=(20, 0, 20, 0))
         view = box(QVBoxLayout, head, self.banner_box, self.stack, spacing=6)
-        lay = QHBoxLayout(self)
+        body = box(QHBoxLayout, side, view, spacing=0)
+        body.layout().setStretch(1, 1)
+        self.footer = label(COPYRIGHT, "footer")
+        lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(0)
-        lay.addWidget(side)
-        lay.addWidget(view, 1)
+        lay.addWidget(body, 1)
+        lay.addWidget(self.footer)
         self.toast_label = label("", "toast")
         self.toast_label.setParent(self)
         self.toast_label.setWordWrap(False)
@@ -548,7 +551,7 @@ class Window(QWidget):
     def toast(self, text):
         self.toast_label.setText(text)
         self.toast_label.adjustSize()
-        self.toast_label.move((self.width() - self.toast_label.width()) // 2, self.height() - 64)
+        self.toast_label.move((self.width() - self.toast_label.width()) // 2, self.height() - 100)
         self.toast_label.show()
         self.toast_label.raise_()
         self.toast_timer.start()

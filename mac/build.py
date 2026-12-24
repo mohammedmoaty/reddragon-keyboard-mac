@@ -16,7 +16,7 @@ NAME = "RedDragon Keyboard"
 INFO = {
     "CFBundleName": NAME, "CFBundleDisplayName": NAME, "CFBundleIdentifier": "com.mo3ty.k708",
     "CFBundleExecutable": "K708", "CFBundleIconFile": "K708", "CFBundlePackageType": "APPL", "CFBundleInfoDictionaryVersion": "6.0",
-    "CFBundleShortVersionString": "1.0", "CFBundleVersion": "1", "LSMinimumSystemVersion": "12.0", "NSHighResolutionCapable": True,
+    "CFBundleShortVersionString": "1.1", "CFBundleVersion": "2", "LSMinimumSystemVersion": "12.0", "NSHighResolutionCapable": True,
     "NSRequiresAquaSystemAppearance": False, "LSApplicationCategoryType": "public.app-category.utilities", "LSAppNapIsDisabled": True,
     "CFBundleDevelopmentRegion": "ar", "CFBundleLocalizations": ["ar", "en"],
     "NSHumanReadableCopyright": "© 2026 All rights reserved By Mo3ty",

@@ -135,6 +135,7 @@ class T(unittest.TestCase):
         for code in ("en", "ar"):
             w.switch(code); w = self.app.window; self.idle(w)
             self.assertEqual((g.i18n.lang, w.layoutDirection() == Qt.LayoutDirection.RightToLeft), (code, code == "ar"))
+            self.assertEqual((w.footer.x(), w.footer.width(), w.footer.geometry().bottom()), (0, w.width(), w.height() - 1))
             for i, name in enumerate(g.PAGES):
                 w.nav.button(i).click(); self.app.processEvents(); self.assertEqual(w.title.text(), g.t(name))
                 page = w.stack.currentWidget()
