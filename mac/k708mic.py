@@ -1,3 +1,4 @@
+# Copyright © 2026 Mo3ty. All rights reserved.
 """Writes the computer's sound to stdout as k708audio expects it: 16-bit mono at audio.RATE.
 
 macOS doesn't let apps record its own output simply, so this uses a loopback device (BlackHole, Loopback) if there

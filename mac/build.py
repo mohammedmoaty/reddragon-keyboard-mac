@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright © 2026 Mo3ty. All rights reserved.
 """Builds RedDragon Keyboard.app for macOS 12 and later (Intel and Apple chips) on Linux.
 
   build.py DOWNLOADS OUT       see README.md for what DOWNLOADS holds
@@ -16,7 +17,7 @@ NAME = "RedDragon Keyboard"
 INFO = {
     "CFBundleName": NAME, "CFBundleDisplayName": NAME, "CFBundleIdentifier": "com.mo3ty.k708",
     "CFBundleExecutable": "K708", "CFBundleIconFile": "K708", "CFBundlePackageType": "APPL", "CFBundleInfoDictionaryVersion": "6.0",
-    "CFBundleShortVersionString": "1.1", "CFBundleVersion": "2", "LSMinimumSystemVersion": "12.0", "NSHighResolutionCapable": True,
+    "CFBundleShortVersionString": "1.2", "CFBundleVersion": "3", "LSMinimumSystemVersion": "12.0", "NSHighResolutionCapable": True,
     "NSRequiresAquaSystemAppearance": False, "LSApplicationCategoryType": "public.app-category.utilities", "LSAppNapIsDisabled": True,
     "CFBundleDevelopmentRegion": "ar", "CFBundleLocalizations": ["ar", "en"],
     "NSHumanReadableCopyright": "© 2026 All rights reserved By Mo3ty",
@@ -93,6 +94,8 @@ def main():
         shutil.copy(HERE.parent / "assets" / f, code / "assets")
     if (down / "on-keyboard.png").exists():
         shutil.copy(down / "on-keyboard.png", code / "assets")
+    for f in ("LICENSE", "THIRD-PARTY.md"):
+        shutil.copy(HERE.parent / f, res)
     from PIL import Image
     icon = Image.open(HERE.parent / "assets/icon.png").convert("RGBA").resize((1024, 1024), Image.Resampling.LANCZOS)
     icon.save(res / "K708.icns")

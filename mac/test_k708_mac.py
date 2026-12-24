@@ -1,3 +1,4 @@
+# Copyright © 2026 Mo3ty. All rights reserved.
 """Runs the Mac window against a pretend keyboard. SHOTS=folder also saves a picture of every page."""
 import os, select, socket, sys, tempfile, time, unittest
 from pathlib import Path

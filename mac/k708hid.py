@@ -1,3 +1,4 @@
+# Copyright © 2026 Mo3ty. All rights reserved.
 """The keyboard through hidapi, so the shared k708*.py files work on macOS (and on Linux, for testing).
 
 Importing this replaces the two Linux-only parts: k.Keyboard.query and scr.query, which use /dev/hidraw.

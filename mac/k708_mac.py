@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright © 2026 Mo3ty. All rights reserved.
 """The K708 window for macOS, made with Qt. The keyboard code, texts and key map are the same files as on Linux."""
 import json, os, shutil, sys, threading, time
 from pathlib import Path

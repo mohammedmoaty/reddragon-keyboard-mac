@@ -1,3 +1,4 @@
+/* Copyright © 2026 Mo3ty. All rights reserved. */
 /* Starts the bundled Python inside this process, so macOS sees one app: K708, with its own icon and permissions. */
 #include <dlfcn.h>
 #include <limits.h>
