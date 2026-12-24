@@ -1,0 +1,39 @@
+name: test
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  open:
+    strategy:
+      fail-fast: false
+      matrix: {os: [macos-15, macos-15-intel]}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release download -p '*.zip' && ditto -xk RedDragon-Keyboard-Mac.zip . && uname -m && sw_vers
+      - name: signature
+        run: codesign --verify --deep --strict --verbose=2 "RedDragon Keyboard.app"
+      - name: open the app
+        if: always()
+        run: |
+          mkdir -p shots
+          "RedDragon Keyboard.app/Contents/MacOS/K708" > app.log 2>&1 & p=$!
+          sleep 20; screencapture -x shots/direct.png || true
+          kill -0 $p && echo STILL-RUNNING; kill $p; cat app.log
+          open "RedDragon Keyboard.app"; sleep 12; screencapture -x shots/finder.png || true
+          pgrep -fl MacOS/K708
+          codesign --verify --deep --strict "RedDragon Keyboard.app" && echo SEAL-OK
+          ls -la ~/Library/"Application Support"/K708
+          ls ~/Library/Logs/DiagnosticReports | grep -i k708 && exit 1 || true
+      - uses: actions/setup-python@v5
+        if: always()
+        with: {python-version: "3.12"}
+      - name: window tests
+        if: always()
+        run: |
+          pip install -q PySide6-Essentials==6.8.3 hidapi==0.16.0 "Pillow>=11" sounddevice
+          cd mac && SHOTS=$PWD/../shots QT_QPA_PLATFORM=cocoa PYTHONWARNINGS=ignore PYTHONPATH=..:. python test_k708_mac.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "${{ matrix.os }}", path: shots}
