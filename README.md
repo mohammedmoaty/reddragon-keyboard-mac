@@ -1,4 +1,4 @@
-# RedDragon Keyboard for Mac
+# RedDragon Keyboard – Redragon K708 Keyboard Software for Mac
 
 Controls the Redragon K708 (USB cable): screen pictures and GIFs, lighting, key colors, key functions, macros, profiles and the clock. Arabic and English. macOS 12 or later, Intel and Apple chips.
 
